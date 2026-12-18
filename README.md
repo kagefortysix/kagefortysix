@@ -27,7 +27,7 @@
 ### ✦ 統計 · GitHub Stats
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=kagefortysix&show_icons=true&hide_border=true&bg_color=141013&title_color=ff4d5a&icon_color=ff4d5a&text_color=f1e8e9" alt="GitHub Stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=kagefortysix&show_icons=true&hide_rank=true&hide_border=true&bg_color=141013&title_color=ff4d5a&icon_color=ff4d5a&text_color=f1e8e9" alt="GitHub Stats" />
   <img height="165" src="./assets/top-langs.svg" alt="Most Used Languages (incl. forks)" />
 </p>
 
