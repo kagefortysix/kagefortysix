@@ -12,7 +12,7 @@
 
 ### ✦ 自己紹介 · About Me
 
-- 🌱 Messing around with **Web Dev, Backend, & UI Design**
+- 🌱 Messing around with **Android, Desktop, & Web Dev**
 - 💻 Building simple, fun stuff whenever inspiration hits
 - 🎧 Coding fuel: J-Rock, J-Idols, & late-night playlists
 
@@ -27,7 +27,7 @@
 ### ✦ 技術スタック · Tech Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,py,git,github,vscode&theme=dark" alt="Tech Stack" />
+  <img src="https://skillicons.dev/icons?i=kotlin,cpp,rust,py,c,ts,js,go,git,github,vscode&theme=dark" alt="Tech Stack" />
 </p>
 
 ---
