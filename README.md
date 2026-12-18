@@ -39,7 +39,9 @@
   <a href="https://github.com/kagefortysix">
     <img src="https://img.shields.io/badge/GitHub-kagefortysix-381219?style=for-the-badge&logo=github&logoColor=ff4d5a&labelColor=141013" alt="GitHub" />
   </a>
-  <img src="https://img.shields.io/badge/Discord-kage46-381219?style=for-the-badge&logo=discord&logoColor=ff4d5a&labelColor=141013" alt="Discord: kage46" />
+  <a href="https://discord.com/users/643607211075174409">
+    <img src="https://img.shields.io/badge/Discord-kage46-381219?style=for-the-badge&logo=discord&logoColor=ff4d5a&labelColor=141013" alt="Discord: kage46" />
+  </a>
 </p>
 
 ---
