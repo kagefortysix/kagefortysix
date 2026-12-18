@@ -24,14 +24,6 @@
 
 ---
 
-### ✦ 技術スタック · Tech Stack
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=kotlin,cpp,rust,py,c,ts,js,go,git,github,vscode&theme=dark" alt="Tech Stack" />
-</p>
-
----
-
 ### ✦ 統計 · GitHub Stats
 
 <p align="center">
