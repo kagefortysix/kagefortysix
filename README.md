@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.jpg" alt="Crimson Night Anime Banner" width="100%" />
+  <img src="./assets/banner.gif" alt="8-bit Crimson Night Anime Banner" width="100%" />
 </p>
 
 <h2 align="center">ようこそ • Kon'nichiwa, I'm <strong>Kage</strong> 🍁</h2>
