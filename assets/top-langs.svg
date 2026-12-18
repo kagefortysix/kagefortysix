@@ -1,0 +1,61 @@
+<svg width="320" height="165" viewBox="0 0 320 165" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages (including forks)">
+  <style>
+    .header {
+      font: 600 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif;
+      fill: #ff4d5a;
+    }
+    .sub {
+      font: 400 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif;
+      fill: #9e8c90;
+    }
+    .lang-name {
+      font: 400 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif;
+      fill: #f1e8e9;
+    }
+  </style>
+  <defs>
+    <clipPath id="bar-clip">
+      <rect x="0" y="0" width="270" height="8" rx="4" />
+    </clipPath>
+  </defs>
+
+  <rect width="320" height="165" rx="4.5" fill="#141013" />
+
+  <text x="25" y="33" class="header">Most Used Languages</text>
+  <text x="295" y="33" text-anchor="end" class="sub">incl. forks</text>
+
+  <g transform="translate(25, 50)" clip-path="url(#bar-clip)">
+    <rect x="0" y="0" width="270" height="8" fill="#2a1d21" />
+      <rect x="0.00" y="0" width="114.39" height="8" fill="#A97BFF" />
+      <rect x="114.39" y="0" width="90.33" height="8" fill="#F34B7D" />
+      <rect x="204.73" y="0" width="27.67" height="8" fill="#DEA584" />
+      <rect x="232.40" y="0" width="16.76" height="8" fill="#3572A5" />
+      <rect x="249.16" y="0" width="15.18" height="8" fill="#555555" />
+      <rect x="264.34" y="0" width="5.66" height="8" fill="#3178C6" />
+  </g>
+
+  <g transform="translate(25, 84)">
+    <circle cx="5" cy="-4" r="5" fill="#A97BFF" />
+    <text x="16" y="0" class="lang-name">Kotlin 42.4%</text>
+  </g>
+  <g transform="translate(175, 84)">
+    <circle cx="5" cy="-4" r="5" fill="#F34B7D" />
+    <text x="16" y="0" class="lang-name">C++ 33.5%</text>
+  </g>
+  <g transform="translate(25, 108)">
+    <circle cx="5" cy="-4" r="5" fill="#DEA584" />
+    <text x="16" y="0" class="lang-name">Rust 10.2%</text>
+  </g>
+  <g transform="translate(175, 108)">
+    <circle cx="5" cy="-4" r="5" fill="#3572A5" />
+    <text x="16" y="0" class="lang-name">Python 6.2%</text>
+  </g>
+  <g transform="translate(25, 132)">
+    <circle cx="5" cy="-4" r="5" fill="#555555" />
+    <text x="16" y="0" class="lang-name">C 5.6%</text>
+  </g>
+  <g transform="translate(175, 132)">
+    <circle cx="5" cy="-4" r="5" fill="#3178C6" />
+    <text x="16" y="0" class="lang-name">TypeScript 2.1%</text>
+  </g>
+</svg>
