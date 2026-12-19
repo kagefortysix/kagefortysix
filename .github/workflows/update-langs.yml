@@ -1,4 +1,4 @@
-name: Update Top Languages (incl. forks)
+name: Update 8-bit GitHub Stats & Languages
 
 on:
   schedule:
@@ -20,18 +20,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate top-langs.svg
+      - name: Generate 8-bit stats & top-langs SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python .github/scripts/update_top_langs.py
 
-      - name: Commit updated SVG if changed
+      - name: Commit updated SVGs if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/top-langs.svg
+          git add assets/github-stats.svg assets/top-langs.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update top languages (incl. forks)"
+            git commit -m "chore: update 8-bit GitHub stats & top languages"
             git push
           fi

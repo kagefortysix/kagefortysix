@@ -29,8 +29,8 @@
 ### ✦ 統計 · GitHub Stats
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=kagefortysix&show_icons=true&hide_rank=true&hide_border=true&bg_color=141013&title_color=ff4d5a&icon_color=ff4d5a&text_color=f1e8e9" alt="GitHub Stats" />
-  <img height="165" src="./assets/top-langs.svg" alt="Most Used Languages (incl. forks)" />
+  <img height="172" src="./assets/github-stats.svg" alt="8-bit GitHub Stats" />
+  <img height="172" src="./assets/top-langs.svg" alt="8-bit Top Languages (incl. forks)" />
 </p>
 
 ---
@@ -39,10 +39,11 @@
 
 <p align="center">
   <a href="https://github.com/kagefortysix">
-    <img src="https://img.shields.io/badge/GitHub-kagefortysix-381219?style=for-the-badge&logo=github&logoColor=ff4d5a&labelColor=141013" alt="GitHub" />
+    <img height="36" src="./assets/badge-github.svg" alt="GitHub: kagefortysix" />
   </a>
+  &nbsp;
   <a href="https://discord.com/users/643607211075174409">
-    <img src="https://img.shields.io/badge/Discord-kage46-381219?style=for-the-badge&logo=discord&logoColor=ff4d5a&labelColor=141013" alt="Discord: kage46" />
+    <img height="36" src="./assets/badge-discord.svg" alt="Discord: kage46" />
   </a>
 </p>
 
