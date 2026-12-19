@@ -1,7 +1,7 @@
 const FONT_B64 = require("./_font");
 
-const DEFAULT_USER = process.env.LASTFM_USERNAME || "kagefortysix";
-const LASTFM_PLACEHOLDER = "2a96cbd8b46e442fc41c2b86b821562f";
+const DEFAULT_USER = process.env.LISTENBRAINZ_USERNAME || "kagefortysix";
+const USER_AGENT = "kagefortysix-8bit-readme/1.0 (https://github.com/kagefortysix)";
 
 function escapeXml(str) {
   return String(str || "")
@@ -14,7 +14,6 @@ function escapeXml(str) {
 
 function truncate(str, maxChars) {
   const s = String(str || "").trim();
-  // Estimate visual width (CJK chars count ~1.7x Latin)
   let width = 0;
   let out = "";
   for (const ch of s) {
@@ -38,12 +37,27 @@ function formatRelativeTime(unixSec) {
   return `${Math.floor(diff / 86400)}D AGO`;
 }
 
-async function fetchImageDataUri(url) {
-  if (!url || url.includes(LASTFM_PLACEHOLDER)) return null;
+async function fetchJson(url, timeoutMs = 5000) {
+  const resp = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!resp.ok) {
+    throw new Error(`HTTP ${resp.status}`);
+  }
+  return resp.json();
+}
+
+async function fetchImageDataUri(url, timeoutMs = 3500) {
+  if (!url) return null;
   try {
-    const resp = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    const resp = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
     if (!resp.ok) return null;
     const contentType = resp.headers.get("content-type") || "image/jpeg";
+    if (!contentType.startsWith("image/")) return null;
     const buf = Buffer.from(await resp.arrayBuffer());
     return `data:${contentType};base64,${buf.toString("base64")}`;
   } catch {
@@ -51,8 +65,47 @@ async function fetchImageDataUri(url) {
   }
 }
 
+async function fetchCoverArt(meta) {
+  // 1. ListenBrainz MBID mapping -> direct Cover Art Archive thumbnail (fastest)
+  const mapping = meta?.mbid_mapping;
+  if (mapping?.caa_release_mbid && mapping?.caa_id) {
+    const url = `https://archive.org/download/mbid-${mapping.caa_release_mbid}/mbid-${mapping.caa_release_mbid}-${mapping.caa_id}_thumb250.jpg`;
+    const img = await fetchImageDataUri(url, 3000);
+    if (img) return img;
+  }
+
+  // 2. Release MBID -> Cover Art Archive
+  const releaseMbid = meta?.additional_info?.release_mbid || mapping?.release_mbid;
+  if (releaseMbid) {
+    const img = await fetchImageDataUri(
+      `https://coverartarchive.org/release/${releaseMbid}/front-250`,
+      3000
+    );
+    if (img) return img;
+  }
+
+  // 3. Free public iTunes Search fallback (great coverage for JP / indie tracks)
+  const query = [meta?.artist_name, meta?.track_name].filter(Boolean).join(" ");
+  if (query) {
+    try {
+      const data = await fetchJson(
+        `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`,
+        3000
+      );
+      const artUrl = data?.results?.[0]?.artworkUrl100;
+      if (artUrl) {
+        const img = await fetchImageDataUri(artUrl, 3000);
+        if (img) return img;
+      }
+    } catch {
+      // Ignore fallback errors; pixel note sprite will render
+    }
+  }
+
+  return null;
+}
+
 function renderPixelNoteFallback() {
-  // Handcrafted 8-bit crimson music note sprite centered in 56x56 box at (16, 44)
   return `
     <g transform="translate(16, 44)">
       <rect x="0" y="0" width="56" height="56" fill="#1e1317" />
@@ -70,8 +123,8 @@ function renderPixelNoteFallback() {
 
 function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statusText }) {
   const safeTitle = escapeXml(truncate(title || "NO TRACKS YET", 26));
-  const safeArtist = escapeXml(truncate(artist || "kagefortysix", 30));
-  const safeAlbum = escapeXml(truncate(album || "LAST.FM", 36));
+  const safeArtist = escapeXml(truncate(artist || DEFAULT_USER, 30));
+  const safeAlbum = escapeXml(truncate(album || "LISTENBRAINZ", 36));
   const headerLabel = statusText
     ? escapeXml(statusText)
     : isPlaying
@@ -118,7 +171,7 @@ function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statu
       shape-rendering: crispEdges;
     }
     .hdr { font-size: 8px; fill: ${isPlaying ? "#ff4d5a" : "#c7aeb3"}; }
-    .tag { font-size: 7.5px; fill: #9e8c90; }
+    .tag { font-size: 7px; fill: #9e8c90; }
     .title { font-size: 10px; fill: #f1e8e9; }
     .artist { font-size: 8.5px; fill: #ff4d5a; }
     .album { font-size: 7px; fill: #9e8c90; }
@@ -181,7 +234,7 @@ function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statu
   <!-- Top HUD bar -->
   <rect x="16" y="15" width="7" height="7" class="${dotClass}" />
   <text x="29" y="22" class="px hdr">${headerLabel}</text>
-  <text x="444" y="22" text-anchor="end" class="px tag">LAST.FM</text>
+  <text x="444" y="22" text-anchor="end" class="px tag">LISTENBRAINZ</text>
 
   <!-- Pixel divider -->
   <rect x="16" y="32" width="428" height="2" fill="#2e141a" />
@@ -202,63 +255,54 @@ function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statu
 
 module.exports = async function handler(req, res) {
   const user = (req.query && req.query.user ? String(req.query.user) : DEFAULT_USER)
-    .replace(/[^a-zA-Z0-9_-]/g, "")
-    .slice(0, 40) || DEFAULT_USER;
-
-  const apiKey = process.env.LASTFM_API_KEY;
+    .replace(/[^a-zA-Z0-9_.-]/g, "")
+    .slice(0, 60) || DEFAULT_USER;
 
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=30, s-maxage=30, stale-while-revalidate=60");
 
-  if (!apiKey) {
-    return res.status(200).send(
-      renderSvg({
-        title: "MISSING API KEY",
-        artist: "SET LASTFM_API_KEY",
-        album: "IN VERCEL ENV VARS",
-        isPlaying: false,
-        statusText: "SETUP REQUIRED",
-      })
-    );
-  }
-
   try {
-    const apiUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(
-      user
-    )}&api_key=${encodeURIComponent(apiKey)}&format=json&limit=1`;
+    const encoded = encodeURIComponent(user);
 
-    const resp = await fetch(apiUrl, { signal: AbortSignal.timeout(6000) });
-    if (!resp.ok) {
-      throw new Error(`Last.fm HTTP ${resp.status}`);
+    // 1. Check live playing-now first (zero API key required)
+    let isPlaying = false;
+    let listen = null;
+
+    const nowData = await fetchJson(
+      `https://api.listenbrainz.org/1/user/${encoded}/playing-now`
+    );
+    const nowListens = nowData?.payload?.listens;
+    if (Array.isArray(nowListens) && nowListens.length > 0 && nowListens[0]?.track_metadata) {
+      isPlaying = true;
+      listen = nowListens[0];
+    } else {
+      // 2. Fall back to most recent listen
+      const recentData = await fetchJson(
+        `https://api.listenbrainz.org/1/user/${encoded}/listens?count=1`
+      );
+      const recentListens = recentData?.payload?.listens;
+      if (Array.isArray(recentListens) && recentListens.length > 0) {
+        listen = recentListens[0];
+      }
     }
-    const data = await resp.json();
-    const tracks = data?.recenttracks?.track;
-    const track = Array.isArray(tracks) ? tracks[0] : tracks;
 
-    if (!track) {
+    if (!listen || !listen.track_metadata) {
       return res.status(200).send(
         renderSvg({
-          title: "NO SCROBBLES YET",
+          title: "NO LISTENS YET",
           artist: user,
-          album: "LAST.FM",
+          album: "LISTENBRAINZ",
           isPlaying: false,
         })
       );
     }
 
-    const isPlaying = track?.["@attr"]?.nowplaying === "true";
-    const title = track?.name || "UNKNOWN TRACK";
-    const artist = track?.artist?.["#text"] || "UNKNOWN ARTIST";
-    const album = track?.album?.["#text"] || "";
-    const timeAgo = isPlaying ? "" : formatRelativeTime(track?.date?.uts);
-
-    // Pick medium/large album image (64px-174px) for authentic crisp pixelated look
-    const images = Array.isArray(track?.image) ? track.image : [];
-    const imgObj =
-      images.find((i) => i.size === "medium" && i["#text"]) ||
-      images.find((i) => i.size === "large" && i["#text"]) ||
-      images.find((i) => i["#text"]);
-    const artDataUri = await fetchImageDataUri(imgObj ? imgObj["#text"] : null);
+    const meta = listen.track_metadata;
+    const title = meta.track_name || "UNKNOWN TRACK";
+    const artist = meta.artist_name || "UNKNOWN ARTIST";
+    const album = meta.release_name || "";
+    const timeAgo = isPlaying ? "" : formatRelativeTime(listen.listened_at);
+    const artDataUri = await fetchCoverArt(meta);
 
     return res.status(200).send(
       renderSvg({
@@ -273,11 +317,11 @@ module.exports = async function handler(req, res) {
   } catch {
     return res.status(200).send(
       renderSvg({
-        title: "OFFLINE / RETRY",
+        title: "USER NOT FOUND",
         artist: user,
-        album: "LAST.FM",
+        album: "CHECK USERNAME",
         isPlaying: false,
-        statusText: "LAST.FM",
+        statusText: "LISTENBRAINZ",
       })
     );
   }

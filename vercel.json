@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/api/lastfm" }
+    { "source": "/", "destination": "/api/now-playing" }
   ]
 }
