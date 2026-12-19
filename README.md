@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.last.fm/user/kagefortysix">
-    <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=kagefortysix&count=1&radius=0&bg_color=141013&text_color=f1e8e9&artist_color=ff4d5a&accent_color=ff4d5a&logo_color=ff4d5a&meta_color=9e8c90" alt="Last.fm Now Playing" />
+  <a href="https://listenbrainz.org/user/kagefortysix/">
+    <img src="https://kagefortysix.vercel.app/api/now-playing" alt="8-bit Now Playing" />
   </a>
 </p>
 
