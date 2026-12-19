@@ -264,21 +264,29 @@ module.exports = async function handler(req, res) {
   try {
     const encoded = encodeURIComponent(user);
 
-    // 1. Check live playing-now first (zero API key required)
+    // 1. Check live playing-now first (isolated try/catch so fallback always runs)
     let isPlaying = false;
     let listen = null;
 
-    const nowData = await fetchJson(
-      `https://api.listenbrainz.org/1/user/${encoded}/playing-now`
-    );
-    const nowListens = nowData?.payload?.listens;
-    if (Array.isArray(nowListens) && nowListens.length > 0 && nowListens[0]?.track_metadata) {
-      isPlaying = true;
-      listen = nowListens[0];
-    } else {
-      // 2. Fall back to most recent listen
+    try {
+      const nowData = await fetchJson(
+        `https://api.listenbrainz.org/1/user/${encoded}/playing-now`,
+        4000
+      );
+      const nowListens = nowData?.payload?.listens;
+      if (Array.isArray(nowListens) && nowListens.length > 0 && nowListens[0]?.track_metadata) {
+        isPlaying = true;
+        listen = nowListens[0];
+      }
+    } catch {
+      // Ignore playing-now error and fall back to recent listens
+    }
+
+    // 2. Fall back to most recent listen when not actively playing
+    if (!listen) {
       const recentData = await fetchJson(
-        `https://api.listenbrainz.org/1/user/${encoded}/listens?count=1`
+        `https://api.listenbrainz.org/1/user/${encoded}/listens?count=1`,
+        5000
       );
       const recentListens = recentData?.payload?.listens;
       if (Array.isArray(recentListens) && recentListens.length > 0) {
@@ -289,10 +297,11 @@ module.exports = async function handler(req, res) {
     if (!listen || !listen.track_metadata) {
       return res.status(200).send(
         renderSvg({
-          title: "NO LISTENS YET",
+          title: "NOT PLAYING",
           artist: user,
-          album: "LISTENBRAINZ",
+          album: "CHILLING IN SILENCE",
           isPlaying: false,
+          statusText: "OFFLINE",
         })
       );
     }
@@ -315,13 +324,14 @@ module.exports = async function handler(req, res) {
       })
     );
   } catch {
+    res.setHeader("Cache-Control", "no-store, max-age=0");
     return res.status(200).send(
       renderSvg({
-        title: "USER NOT FOUND",
+        title: "NOT PLAYING",
         artist: user,
-        album: "CHECK USERNAME",
+        album: "CHILLING IN SILENCE",
         isPlaying: false,
-        statusText: "LISTENBRAINZ",
+        statusText: "OFFLINE",
       })
     );
   }
