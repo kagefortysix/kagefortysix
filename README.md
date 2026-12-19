@@ -1,16 +1,12 @@
-<p align="center">
-  <img src="./assets/banner.gif" alt="8-bit Crimson Night Anime Banner" width="100%" />
-</p>
-
 <h2 align="center">ようこそ • Kon'nichiwa, I'm <strong>Kage</strong> 🍁</h2>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=16&pause=1400&color=FF4D5A&center=true&vCenter=true&width=480&height=36&lines=Just+chilling+with+code%2C+music+%26+anime+%E2%9C%A8;J-Idols%2C+J-Rock%2C+Anime+%26+Manga+%F0%9F%8E%A7;Building+simple+%26+fun+stuff+%F0%9F%8C%99" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=12&pause=1400&color=FF4D5A&center=true&vCenter=true&width=520&height=34&lines=Just+chilling+with+code+%26+music;J-Idols%2C+J-Rock%2C+Anime+%26+Manga;Building+simple+%26+fun+stuff" alt="8-bit Typing SVG" />
 </p>
 
 <p align="center">
   <a href="https://www.last.fm/user/kagefortysix">
-    <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=kagefortysix&count=1&bg_color=141013&text_color=f1e8e9&artist_color=ff4d5a&meta_color=9e8c90" alt="Last.fm Now Playing" />
+    <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=kagefortysix&count=1&radius=0&bg_color=141013&text_color=f1e8e9&artist_color=ff4d5a&accent_color=ff4d5a&logo_color=ff4d5a&meta_color=9e8c90" alt="Last.fm Now Playing" />
   </a>
 </p>
 
