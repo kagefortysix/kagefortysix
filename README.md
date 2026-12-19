@@ -8,6 +8,12 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=16&pause=1400&color=FF4D5A&center=true&vCenter=true&width=480&height=36&lines=Just+chilling+with+code%2C+music+%26+anime+%E2%9C%A8;J-Idols%2C+J-Rock%2C+Anime+%26+Manga+%F0%9F%8E%A7;Building+simple+%26+fun+stuff+%F0%9F%8C%99" alt="Typing SVG" />
 </p>
 
+<p align="center">
+  <a href="https://www.last.fm/user/kagefortysix">
+    <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=kagefortysix&count=1&bg_color=141013&text_color=f1e8e9&artist_color=ff4d5a&meta_color=9e8c90" alt="Last.fm Now Playing" />
+  </a>
+</p>
+
 ---
 
 ### ✦ 自己紹介 · About Me
@@ -29,16 +35,6 @@
 <p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=kagefortysix&show_icons=true&hide_rank=true&hide_border=true&bg_color=141013&title_color=ff4d5a&icon_color=ff4d5a&text_color=f1e8e9" alt="GitHub Stats" />
   <img height="165" src="./assets/top-langs.svg" alt="Most Used Languages (incl. forks)" />
-</p>
-
----
-
-### ✦ 再生中 · Listening
-
-<p align="center">
-  <a href="https://www.last.fm/user/kagefortysix">
-    <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=kagefortysix&count=1&bg_color=141013&text_color=f1e8e9&artist_color=ff4d5a&meta_color=9e8c90" alt="Last.fm Now Playing" />
-  </a>
 </p>
 
 ---
