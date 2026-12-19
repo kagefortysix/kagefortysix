@@ -33,6 +33,16 @@
 
 ---
 
+### ✦ 再生中 · Listening
+
+<p align="center">
+  <a href="https://www.last.fm/user/kagefortysix">
+    <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=kagefortysix&count=1&bg_color=141013&text_color=f1e8e9&artist_color=ff4d5a&meta_color=9e8c90" alt="Last.fm Now Playing" />
+  </a>
+</p>
+
+---
+
 ### ✦ つながる · Connect
 
 <p align="center">
