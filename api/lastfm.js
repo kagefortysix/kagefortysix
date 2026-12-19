@@ -1,0 +1,284 @@
+const FONT_B64 = require("./_font");
+
+const DEFAULT_USER = process.env.LASTFM_USERNAME || "kagefortysix";
+const LASTFM_PLACEHOLDER = "2a96cbd8b46e442fc41c2b86b821562f";
+
+function escapeXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function truncate(str, maxChars) {
+  const s = String(str || "").trim();
+  // Estimate visual width (CJK chars count ~1.7x Latin)
+  let width = 0;
+  let out = "";
+  for (const ch of s) {
+    const code = ch.codePointAt(0) || 0;
+    const w = code > 0x2e7f ? 1.7 : 1;
+    if (width + w > maxChars) {
+      return out.trimEnd() + "...";
+    }
+    out += ch;
+    width += w;
+  }
+  return out;
+}
+
+function formatRelativeTime(unixSec) {
+  if (!unixSec) return "";
+  const diff = Math.max(0, Math.floor(Date.now() / 1000) - Number(unixSec));
+  if (diff < 60) return "JUST NOW";
+  if (diff < 3600) return `${Math.floor(diff / 60)}M AGO`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}H AGO`;
+  return `${Math.floor(diff / 86400)}D AGO`;
+}
+
+async function fetchImageDataUri(url) {
+  if (!url || url.includes(LASTFM_PLACEHOLDER)) return null;
+  try {
+    const resp = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    if (!resp.ok) return null;
+    const contentType = resp.headers.get("content-type") || "image/jpeg";
+    const buf = Buffer.from(await resp.arrayBuffer());
+    return `data:${contentType};base64,${buf.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
+function renderPixelNoteFallback() {
+  // Handcrafted 8-bit crimson music note sprite centered in 56x56 box at (16, 44)
+  return `
+    <g transform="translate(16, 44)">
+      <rect x="0" y="0" width="56" height="56" fill="#1e1317" />
+      <rect x="26" y="10" width="16" height="4" fill="#ff4d5a" />
+      <rect x="26" y="14" width="16" height="4" fill="#b82330" />
+      <rect x="26" y="14" width="4" height="24" fill="#ff4d5a" />
+      <rect x="38" y="14" width="4" height="20" fill="#ff4d5a" />
+      <rect x="18" y="34" width="12" height="8" fill="#ff4d5a" />
+      <rect x="20" y="36" width="4" height="4" fill="#ff9aa2" />
+      <rect x="30" y="30" width="12" height="8" fill="#ff4d5a" />
+      <rect x="32" y="32" width="4" height="4" fill="#ff9aa2" />
+    </g>
+  `;
+}
+
+function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statusText }) {
+  const safeTitle = escapeXml(truncate(title || "NO TRACKS YET", 26));
+  const safeArtist = escapeXml(truncate(artist || "kagefortysix", 30));
+  const safeAlbum = escapeXml(truncate(album || "LAST.FM", 36));
+  const headerLabel = statusText
+    ? escapeXml(statusText)
+    : isPlaying
+      ? "NOW PLAYING"
+      : timeAgo
+        ? `LAST PLAYED · ${escapeXml(timeAgo)}`
+        : "LAST PLAYED";
+
+  const dotClass = isPlaying ? "dot blink" : "dot-idle";
+  const borderAccent = isPlaying ? "#ff4d5a" : "#7a2332";
+
+  const artBlock = artDataUri
+    ? `<image x="16" y="44" width="56" height="56" href="${artDataUri}" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated;" />`
+    : renderPixelNoteFallback();
+
+  const eqBars = isPlaying
+    ? `
+      <g transform="translate(402, 54)">
+        <rect class="eq b1" x="0"  y="0" width="6" height="38" fill="#ff4d5a" />
+        <rect class="eq b2" x="9"  y="0" width="6" height="38" fill="#ff4d5a" />
+        <rect class="eq b3" x="18" y="0" width="6" height="38" fill="#ff4d5a" />
+        <rect class="eq b4" x="27" y="0" width="6" height="38" fill="#ff4d5a" />
+        <rect class="eq b5" x="36" y="0" width="6" height="38" fill="#ff4d5a" />
+      </g>`
+    : `
+      <g transform="translate(402, 54)" opacity="0.45">
+        <rect x="0"  y="30" width="6" height="8" fill="#7a2332" />
+        <rect x="9"  y="22" width="6" height="16" fill="#7a2332" />
+        <rect x="18" y="26" width="6" height="12" fill="#7a2332" />
+        <rect x="27" y="18" width="6" height="20" fill="#7a2332" />
+        <rect x="36" y="28" width="6" height="10" fill="#7a2332" />
+      </g>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="116" viewBox="0 0 460 116" fill="none" role="img" aria-label="${headerLabel}: ${safeTitle} - ${safeArtist}">
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-style: normal;
+      font-weight: 400;
+      src: url(data:font/woff2;base64,${FONT_B64}) format('woff2');
+    }
+    .px {
+      font-family: 'Press Start 2P', 'MS Gothic', 'Hiragino Kaku Gothic ProN', monospace;
+      shape-rendering: crispEdges;
+    }
+    .hdr { font-size: 8px; fill: ${isPlaying ? "#ff4d5a" : "#c7aeb3"}; }
+    .tag { font-size: 7.5px; fill: #9e8c90; }
+    .title { font-size: 10px; fill: #f1e8e9; }
+    .artist { font-size: 8.5px; fill: #ff4d5a; }
+    .album { font-size: 7px; fill: #9e8c90; }
+    .dot { fill: #ff4d5a; }
+    .dot-idle { fill: #6e5a5f; }
+    .blink { animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+    .eq {
+      transform-box: fill-box;
+      transform-origin: bottom;
+    }
+    .b1 { animation: eq1 0.75s steps(4, end) infinite alternate; }
+    .b2 { animation: eq2 0.62s steps(4, end) infinite alternate; }
+    .b3 { animation: eq3 0.85s steps(4, end) infinite alternate; }
+    .b4 { animation: eq4 0.58s steps(4, end) infinite alternate; }
+    .b5 { animation: eq5 0.70s steps(4, end) infinite alternate; }
+    @keyframes eq1 { from { transform: scaleY(0.2); } to { transform: scaleY(0.85); } }
+    @keyframes eq2 { from { transform: scaleY(0.35); } to { transform: scaleY(1.0); } }
+    @keyframes eq3 { from { transform: scaleY(0.15); } to { transform: scaleY(0.75); } }
+    @keyframes eq4 { from { transform: scaleY(0.4); } to { transform: scaleY(0.95); } }
+    @keyframes eq5 { from { transform: scaleY(0.2); } to { transform: scaleY(0.65); } }
+    @media (prefers-reduced-motion: reduce) {
+      .blink, .eq { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.14" />
+    </pattern>
+  </defs>
+
+  <!-- Stepped 8-bit pixel card background & double RPG frame -->
+  <rect x="4" y="2" width="452" height="112" fill="#141013" />
+  <rect x="2" y="4" width="456" height="108" fill="#141013" />
+
+  <!-- Outer stepped border -->
+  <rect x="4" y="0" width="452" height="2" fill="${borderAccent}" />
+  <rect x="4" y="114" width="452" height="2" fill="${borderAccent}" />
+  <rect x="0" y="4" width="2" height="108" fill="${borderAccent}" />
+  <rect x="458" y="4" width="2" height="108" fill="${borderAccent}" />
+  <!-- Notched pixel corners -->
+  <rect x="2" y="2" width="2" height="2" fill="${borderAccent}" />
+  <rect x="456" y="2" width="2" height="2" fill="${borderAccent}" />
+  <rect x="2" y="112" width="2" height="2" fill="${borderAccent}" />
+  <rect x="456" y="112" width="2" height="2" fill="${borderAccent}" />
+
+  <!-- Inner subtle dark-crimson frame -->
+  <rect x="6" y="4" width="448" height="2" fill="#2e141a" />
+  <rect x="6" y="110" width="448" height="2" fill="#2e141a" />
+  <rect x="4" y="6" width="2" height="104" fill="#2e141a" />
+  <rect x="454" y="6" width="2" height="104" fill="#2e141a" />
+
+  <!-- Subtle CRT scanlines -->
+  <rect x="6" y="6" width="448" height="104" fill="url(#scanlines)" />
+
+  <!-- Top HUD bar -->
+  <rect x="16" y="15" width="7" height="7" class="${dotClass}" />
+  <text x="29" y="22" class="px hdr">${headerLabel}</text>
+  <text x="444" y="22" text-anchor="end" class="px tag">LAST.FM</text>
+
+  <!-- Pixel divider -->
+  <rect x="16" y="32" width="428" height="2" fill="#2e141a" />
+
+  <!-- Album art with pixel border -->
+  <rect x="14" y="42" width="60" height="60" fill="${borderAccent}" />
+  ${artBlock}
+
+  <!-- Track info -->
+  <text x="86" y="62" class="px title">${safeTitle}</text>
+  <text x="86" y="81" class="px artist">${safeArtist}</text>
+  <text x="86" y="97" class="px album">${safeAlbum}</text>
+
+  <!-- 8-bit stepped equalizer -->
+  ${eqBars}
+</svg>`;
+}
+
+module.exports = async function handler(req, res) {
+  const user = (req.query && req.query.user ? String(req.query.user) : DEFAULT_USER)
+    .replace(/[^a-zA-Z0-9_-]/g, "")
+    .slice(0, 40) || DEFAULT_USER;
+
+  const apiKey = process.env.LASTFM_API_KEY;
+
+  res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=30, s-maxage=30, stale-while-revalidate=60");
+
+  if (!apiKey) {
+    return res.status(200).send(
+      renderSvg({
+        title: "MISSING API KEY",
+        artist: "SET LASTFM_API_KEY",
+        album: "IN VERCEL ENV VARS",
+        isPlaying: false,
+        statusText: "SETUP REQUIRED",
+      })
+    );
+  }
+
+  try {
+    const apiUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(
+      user
+    )}&api_key=${encodeURIComponent(apiKey)}&format=json&limit=1`;
+
+    const resp = await fetch(apiUrl, { signal: AbortSignal.timeout(6000) });
+    if (!resp.ok) {
+      throw new Error(`Last.fm HTTP ${resp.status}`);
+    }
+    const data = await resp.json();
+    const tracks = data?.recenttracks?.track;
+    const track = Array.isArray(tracks) ? tracks[0] : tracks;
+
+    if (!track) {
+      return res.status(200).send(
+        renderSvg({
+          title: "NO SCROBBLES YET",
+          artist: user,
+          album: "LAST.FM",
+          isPlaying: false,
+        })
+      );
+    }
+
+    const isPlaying = track?.["@attr"]?.nowplaying === "true";
+    const title = track?.name || "UNKNOWN TRACK";
+    const artist = track?.artist?.["#text"] || "UNKNOWN ARTIST";
+    const album = track?.album?.["#text"] || "";
+    const timeAgo = isPlaying ? "" : formatRelativeTime(track?.date?.uts);
+
+    // Pick medium/large album image (64px-174px) for authentic crisp pixelated look
+    const images = Array.isArray(track?.image) ? track.image : [];
+    const imgObj =
+      images.find((i) => i.size === "medium" && i["#text"]) ||
+      images.find((i) => i.size === "large" && i["#text"]) ||
+      images.find((i) => i["#text"]);
+    const artDataUri = await fetchImageDataUri(imgObj ? imgObj["#text"] : null);
+
+    return res.status(200).send(
+      renderSvg({
+        title,
+        artist,
+        album,
+        isPlaying,
+        timeAgo,
+        artDataUri,
+      })
+    );
+  } catch {
+    return res.status(200).send(
+      renderSvg({
+        title: "OFFLINE / RETRY",
+        artist: user,
+        album: "LAST.FM",
+        isPlaying: false,
+        statusText: "LAST.FM",
+      })
+    );
+  }
+};
