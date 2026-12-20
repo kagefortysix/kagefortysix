@@ -49,26 +49,26 @@
   <!-- Crisp 8-bit stacked progress bar -->
   <rect x="16" y="46" width="348" height="14" fill="#2e141a" />
   <g transform="translate(18, 48)">
-    <rect x="0.00" y="0" width="145.75" height="10" fill="#A97BFF" />
-    <rect x="145.75" y="0" width="115.09" height="10" fill="#F34B7D" />
-    <rect x="260.84" y="0" width="35.25" height="10" fill="#DEA584" />
-    <rect x="296.09" y="0" width="21.36" height="10" fill="#3572A5" />
-    <rect x="317.45" y="0" width="19.34" height="10" fill="#7A7A86" />
-    <rect x="336.79" y="0" width="7.21" height="10" fill="#3178C6" />
+    <rect x="0.00" y="0" width="144.44" height="10" fill="#A97BFF" />
+    <rect x="144.44" y="0" width="114.06" height="10" fill="#F34B7D" />
+    <rect x="258.50" y="0" width="38.02" height="10" fill="#DEA584" />
+    <rect x="296.52" y="0" width="21.17" height="10" fill="#3572A5" />
+    <rect x="317.69" y="0" width="19.17" height="10" fill="#7A7A86" />
+    <rect x="336.85" y="0" width="7.15" height="10" fill="#3178C6" />
   </g>
 
   <!-- 2-column 8-bit legend -->
   <g transform="translate(18, 86)">
     <rect x="0" y="-7" width="7" height="7" fill="#A97BFF" />
-    <text x="13" y="0" class="px lang">Kotlin 42.4%</text>
+    <text x="13" y="0" class="px lang">Kotlin 42.0%</text>
   </g>
   <g transform="translate(204, 86)">
     <rect x="0" y="-7" width="7" height="7" fill="#F34B7D" />
-    <text x="13" y="0" class="px lang">C++ 33.5%</text>
+    <text x="13" y="0" class="px lang">C++ 33.2%</text>
   </g>
   <g transform="translate(18, 114)">
     <rect x="0" y="-7" width="7" height="7" fill="#DEA584" />
-    <text x="13" y="0" class="px lang">Rust 10.2%</text>
+    <text x="13" y="0" class="px lang">Rust 11.1%</text>
   </g>
   <g transform="translate(204, 114)">
     <rect x="0" y="-7" width="7" height="7" fill="#3572A5" />
