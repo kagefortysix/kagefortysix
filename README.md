@@ -29,8 +29,8 @@
 ### ✦ 統計 · GitHub Stats
 
 <p align="center">
-  <img height="172" src="./assets/github-stats.svg" alt="8-bit GitHub Stats" />
-  <img height="172" src="./assets/top-langs.svg" alt="8-bit Top Languages (incl. forks)" />
+  <img height="172" src="https://kagefortysix.vercel.app/api/stats" alt="8-bit GitHub Stats" />
+  <img height="172" src="https://kagefortysix.vercel.app/api/langs" alt="8-bit Top Languages (incl. forks)" />
 </p>
 
 ---
