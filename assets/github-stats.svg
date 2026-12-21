@@ -53,10 +53,10 @@
   <text x="342" y="60" text-anchor="end" class="px val">2</text>
   <g transform="translate(18, 80)"><rect x="0" y="4" width="10" height="2" fill="#ff4d5a"/><rect x="3" y="2" width="4" height="6" fill="#ff4d5a"/><rect x="4" y="4" width="2" height="2" fill="#141013"/></g>
   <text x="36" y="89" class="px lbl">COMMITS (1Y)</text>
-  <text x="342" y="89" text-anchor="end" class="px val">136</text>
+  <text x="342" y="89" text-anchor="end" class="px val">137</text>
   <g transform="translate(18, 109)"><rect x="1" y="0" width="3" height="3" fill="#ff4d5a"/><rect x="2" y="3" width="1" height="4" fill="#ff4d5a"/><rect x="1" y="7" width="3" height="3" fill="#ff4d5a"/><rect x="6" y="0" width="3" height="3" fill="#ff4d5a"/><rect x="7" y="3" width="1" height="4" fill="#ff4d5a"/><rect x="4" y="5" width="3" height="2" fill="#ff4d5a"/></g>
   <text x="36" y="118" class="px lbl">TOTAL PRS</text>
-  <text x="342" y="118" text-anchor="end" class="px val">13</text>
+  <text x="342" y="118" text-anchor="end" class="px val">14</text>
   <g transform="translate(18, 138)"><rect x="1" y="1" width="8" height="8" fill="#ff4d5a"/><rect x="3" y="3" width="4" height="4" fill="#141013"/><rect x="3" y="9" width="2" height="1" fill="#ff4d5a"/></g>
   <text x="36" y="147" class="px lbl">PUBLIC REPOS</text>
   <text x="342" y="147" text-anchor="end" class="px val">10</text>

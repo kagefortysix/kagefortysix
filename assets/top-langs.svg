@@ -49,12 +49,12 @@
   <!-- Crisp 8-bit stacked progress bar -->
   <rect x="16" y="46" width="348" height="14" fill="#2e141a" />
   <g transform="translate(18, 48)">
-    <rect x="0.00" y="0" width="144.44" height="10" fill="#A97BFF" />
-    <rect x="144.44" y="0" width="114.06" height="10" fill="#F34B7D" />
-    <rect x="258.50" y="0" width="38.02" height="10" fill="#DEA584" />
-    <rect x="296.52" y="0" width="21.17" height="10" fill="#3572A5" />
-    <rect x="317.69" y="0" width="19.17" height="10" fill="#7A7A86" />
-    <rect x="336.85" y="0" width="7.15" height="10" fill="#3178C6" />
+    <rect x="0.00" y="0" width="144.35" height="10" fill="#A97BFF" />
+    <rect x="144.35" y="0" width="113.99" height="10" fill="#F34B7D" />
+    <rect x="258.33" y="0" width="38.22" height="10" fill="#DEA584" />
+    <rect x="296.55" y="0" width="21.15" height="10" fill="#3572A5" />
+    <rect x="317.70" y="0" width="19.15" height="10" fill="#7A7A86" />
+    <rect x="336.86" y="0" width="7.14" height="10" fill="#3178C6" />
   </g>
 
   <!-- 2-column 8-bit legend -->
@@ -64,7 +64,7 @@
   </g>
   <g transform="translate(204, 86)">
     <rect x="0" y="-7" width="7" height="7" fill="#F34B7D" />
-    <text x="13" y="0" class="px lang">C++ 33.2%</text>
+    <text x="13" y="0" class="px lang">C++ 33.1%</text>
   </g>
   <g transform="translate(18, 114)">
     <rect x="0" y="-7" width="7" height="7" fill="#DEA584" />
@@ -72,7 +72,7 @@
   </g>
   <g transform="translate(204, 114)">
     <rect x="0" y="-7" width="7" height="7" fill="#3572A5" />
-    <text x="13" y="0" class="px lang">Python 6.2%</text>
+    <text x="13" y="0" class="px lang">Python 6.1%</text>
   </g>
   <g transform="translate(18, 142)">
     <rect x="0" y="-7" width="7" height="7" fill="#7A7A86" />
