@@ -2,6 +2,7 @@ const FONT_B64 = require("./_font");
 
 const DEFAULT_USER = process.env.LISTENBRAINZ_USERNAME || "kagefortysix";
 const USER_AGENT = "kagefortysix-8bit-readme/1.0 (https://github.com/kagefortysix)";
+const artCache = new Map();
 
 function escapeXml(str) {
   return String(str || "")
@@ -66,43 +67,46 @@ async function fetchImageDataUri(url, timeoutMs = 3500) {
 }
 
 async function fetchCoverArt(meta) {
-  // 1. ListenBrainz MBID mapping -> direct Cover Art Archive thumbnail (fastest)
+  const cacheKey = `${meta?.artist_name || ""}::${meta?.track_name || ""}`;
+  if (artCache.has(cacheKey)) {
+    return artCache.get(cacheKey);
+  }
+
+  let result = null;
+  const deadline = Date.now() + 1300; // Strict 1.3s cover-art budget so GitHub Camo never times out
+  const remaining = () => Math.max(250, deadline - Date.now());
+
+  // 1. Direct Cover Art Archive thumbnail when MBID mapping is present (single fast fetch)
   const mapping = meta?.mbid_mapping;
   if (mapping?.caa_release_mbid && mapping?.caa_id) {
     const url = `https://archive.org/download/mbid-${mapping.caa_release_mbid}/mbid-${mapping.caa_release_mbid}-${mapping.caa_id}_thumb250.jpg`;
-    const img = await fetchImageDataUri(url, 3000);
-    if (img) return img;
+    result = await fetchImageDataUri(url, remaining());
   }
 
-  // 2. Release MBID -> Cover Art Archive
-  const releaseMbid = meta?.additional_info?.release_mbid || mapping?.release_mbid;
-  if (releaseMbid) {
-    const img = await fetchImageDataUri(
-      `https://coverartarchive.org/release/${releaseMbid}/front-250`,
-      3000
-    );
-    if (img) return img;
-  }
-
-  // 3. Free public iTunes Search fallback (great coverage for JP / indie tracks)
-  const query = [meta?.artist_name, meta?.track_name].filter(Boolean).join(" ");
-  if (query) {
-    try {
-      const data = await fetchJson(
-        `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`,
-        3000
-      );
-      const artUrl = data?.results?.[0]?.artworkUrl100;
-      if (artUrl) {
-        const img = await fetchImageDataUri(artUrl, 3000);
-        if (img) return img;
+  // 2. Otherwise try fast iTunes Search fallback within remaining budget
+  if (!result && Date.now() < deadline - 300) {
+    const query = [meta?.artist_name, meta?.track_name].filter(Boolean).join(" ");
+    if (query) {
+      try {
+        const data = await fetchJson(
+          `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`,
+          Math.min(750, remaining())
+        );
+        const artUrl = data?.results?.[0]?.artworkUrl100;
+        if (artUrl && Date.now() < deadline - 150) {
+          result = await fetchImageDataUri(artUrl, remaining());
+        }
+      } catch {
+        // Ignore timeout/errors; 8-bit pixel note sprite renders instantly
       }
-    } catch {
-      // Ignore fallback errors; pixel note sprite will render
     }
   }
 
-  return null;
+  if (result) {
+    if (artCache.size > 50) artCache.clear();
+    artCache.set(cacheKey, result);
+  }
+  return result;
 }
 
 function renderPixelNoteFallback() {
@@ -259,36 +263,31 @@ module.exports = async function handler(req, res) {
     .slice(0, 60) || DEFAULT_USER;
 
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
-  res.setHeader("Cache-Control", "public, max-age=30, s-maxage=30, stale-while-revalidate=60");
+  // Serve cached edge response immediately even after idle hours, while refreshing in background
+  res.setHeader("Cache-Control", "public, max-age=30, s-maxage=45, stale-while-revalidate=86400");
 
   try {
     const encoded = encodeURIComponent(user);
 
-    // 1. Check live playing-now first (isolated try/catch so fallback always runs)
+    // Fetch playing-now AND latest listen in parallel so cold MISS finishes fast
+    const [nowRes, recentRes] = await Promise.allSettled([
+      fetchJson(`https://api.listenbrainz.org/1/user/${encoded}/playing-now`, 3500),
+      fetchJson(`https://api.listenbrainz.org/1/user/${encoded}/listens?count=1`, 3500),
+    ]);
+
     let isPlaying = false;
     let listen = null;
 
-    try {
-      const nowData = await fetchJson(
-        `https://api.listenbrainz.org/1/user/${encoded}/playing-now`,
-        4000
-      );
-      const nowListens = nowData?.payload?.listens;
+    if (nowRes.status === "fulfilled") {
+      const nowListens = nowRes.value?.payload?.listens;
       if (Array.isArray(nowListens) && nowListens.length > 0 && nowListens[0]?.track_metadata) {
         isPlaying = true;
         listen = nowListens[0];
       }
-    } catch {
-      // Ignore playing-now error and fall back to recent listens
     }
 
-    // 2. Fall back to most recent listen when not actively playing
-    if (!listen) {
-      const recentData = await fetchJson(
-        `https://api.listenbrainz.org/1/user/${encoded}/listens?count=1`,
-        5000
-      );
-      const recentListens = recentData?.payload?.listens;
+    if (!listen && recentRes.status === "fulfilled") {
+      const recentListens = recentRes.value?.payload?.listens;
       if (Array.isArray(recentListens) && recentListens.length > 0) {
         listen = recentListens[0];
       }

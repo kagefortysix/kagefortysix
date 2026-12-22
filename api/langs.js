@@ -175,7 +175,7 @@ module.exports = async function handler(req, res) {
       ? await fetchLangsGraphQL(user, token)
       : await fetchLangsREST(user);
     if (totals.size === 0) throw new Error("Empty languages");
-    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300, stale-while-revalidate=600");
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300, stale-while-revalidate=86400");
     return res.status(200).send(renderSvg(totals, colors));
   } catch {
     res.setHeader("Cache-Control", "no-store, max-age=0");
