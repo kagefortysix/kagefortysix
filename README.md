@@ -22,9 +22,20 @@
 
 ### ✦ 統計 · GitHub Stats
 
+<a name="github-stats"></a>
 <p align="center">
-  <img height="172" src="https://kagefortysix.vercel.app/api/stats" alt="8-bit GitHub Stats" />
-  <img height="172" src="https://kagefortysix.vercel.app/api/commits" alt="8-bit Last Commits" />
+  <a href="#github-stats">
+    <img width="460" src="https://kagefortysix.vercel.app/api/stats" alt="8-bit GitHub Stats" />
+  </a>
+</p>
+
+### ✦ 履歴 · Last Commits
+
+<p align="center">
+  <a href="https://kagefortysix.vercel.app/api/commits?go=0"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=0" alt="Last Commit 1" /></a><br />
+  <a href="https://kagefortysix.vercel.app/api/commits?go=1"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=1" alt="Last Commit 2" /></a><br />
+  <a href="https://kagefortysix.vercel.app/api/commits?go=2"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=2" alt="Last Commit 3" /></a><br />
+  <a href="https://kagefortysix.vercel.app/api/commits?go=3"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=3" alt="Last Commit 4" /></a>
 </p>
 
 ---

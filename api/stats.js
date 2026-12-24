@@ -102,7 +102,7 @@ async function fetchStatsREST(username) {
 }
 
 function renderSvg(stats, username) {
-  const w = 360;
+  const w = 460;
   const h = 172;
 
   const iconStar =
