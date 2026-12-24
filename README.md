@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header.svg"><img src="./assets/header.svg" width="100%" alt="Welcome, I'm Kage" /></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=12&pause=1400&color=FF4D5A&center=true&vCenter=true&width=520&height=34&lines=Just+chilling+with+code+%26+music;J-Idols%2C+J-Rock%2C+Anime+%26+Manga;Building+simple+%26+fun+stuff"><img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=12&pause=1400&color=FF4D5A&center=true&vCenter=true&width=520&height=34&lines=Just+chilling+with+code+%26+music;J-Idols%2C+J-Rock%2C+Anime+%26+Manga;Building+simple+%26+fun+stuff" width="76%" alt="8-bit Typing" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=11&pause=1400&color=FF4D5A&center=true&vCenter=true&width=560&height=34&lines=100%25+organic%2C+may+contain+traces+of+chaos;Best+before%3A+forgot+to+check;Side+effects%3A+replaying+the+same+song+50x"><img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=11&pause=1400&color=FF4D5A&center=true&vCenter=true&width=560&height=34&lines=100%25+organic%2C+may+contain+traces+of+chaos;Best+before%3A+forgot+to+check;Side+effects%3A+replaying+the+same+song+50x" width="82%" alt="8-bit Typing" /></picture>
 
 <a href="https://listenbrainz.org/user/kagefortysix/"><img src="https://kagefortysix.vercel.app/api/now-playing" width="100%" alt="8-bit Now Playing" /></a>
 
