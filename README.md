@@ -12,12 +12,6 @@
 
 ---
 
-### ✦ 自己紹介 · About Me
-
-- 🌱 Messing around with **Android, Desktop, & Web Dev**
-- 💻 Building simple, fun stuff whenever inspiration hits
-- 🎧 Coding fuel: J-Rock, J-Idols, & late-night playlists
-
 ### ✦ お気に入り · Favorites
 
 - 🌹 **Idols:** Keyakizaka46 *(now Sakurazaka46, still miss the Keyaki era)* · Kageyama Yuuka *(grad)* · Nagahama Neru *(grad)* · Mizuno Yui / YUIMETAL *(ex-BABYMETAL, off enjoying quiet life)*
