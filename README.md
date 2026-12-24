@@ -20,23 +20,17 @@
 
 ---
 
-### ✦ 統計 · GitHub Stats
+### ✦ 統計 · GitHub Stats & Last Commits
 
 <a name="github-stats"></a>
-<p align="center">
-  <a href="#github-stats">
-    <img width="460" src="https://kagefortysix.vercel.app/api/stats" alt="8-bit GitHub Stats" />
-  </a>
-</p>
+<a href="#github-stats"><img align="left" width="365" src="https://kagefortysix.vercel.app/api/stats" alt="8-bit GitHub Stats" /></a>
 
-### ✦ 履歴 · Last Commits
+&nbsp;&nbsp;<a href="https://kagefortysix.vercel.app/api/commits?go=0"><img width="430" src="https://kagefortysix.vercel.app/api/commits?row=0" alt="Last Commit 1" /></a><br />
+&nbsp;&nbsp;<a href="https://kagefortysix.vercel.app/api/commits?go=1"><img width="430" src="https://kagefortysix.vercel.app/api/commits?row=1" alt="Last Commit 2" /></a><br />
+&nbsp;&nbsp;<a href="https://kagefortysix.vercel.app/api/commits?go=2"><img width="430" src="https://kagefortysix.vercel.app/api/commits?row=2" alt="Last Commit 3" /></a><br />
+&nbsp;&nbsp;<a href="https://kagefortysix.vercel.app/api/commits?go=3"><img width="430" src="https://kagefortysix.vercel.app/api/commits?row=3" alt="Last Commit 4" /></a>
 
-<p align="center">
-  <a href="https://kagefortysix.vercel.app/api/commits?go=0"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=0" alt="Last Commit 1" /></a><br />
-  <a href="https://kagefortysix.vercel.app/api/commits?go=1"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=1" alt="Last Commit 2" /></a><br />
-  <a href="https://kagefortysix.vercel.app/api/commits?go=2"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=2" alt="Last Commit 3" /></a><br />
-  <a href="https://kagefortysix.vercel.app/api/commits?go=3"><img width="460" src="https://kagefortysix.vercel.app/api/commits?row=3" alt="Last Commit 4" /></a>
-</p>
+<br clear="both" />
 
 ---
 

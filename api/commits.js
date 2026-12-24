@@ -144,12 +144,12 @@ async function getRecentCommits(username, token, limit) {
 }
 
 function renderRowSvg(commit, username) {
-  const w = 460;
+  const w = 440;
   const h = 44;
 
-  const safeRepo = commit ? escapeXml(truncate(commit.repo, 35)) : "NO COMMIT";
+  const safeRepo = commit ? escapeXml(truncate(commit.repo, 33)) : "NO COMMIT";
   const safeTime = commit ? escapeXml(formatRelativeTime(commit.date)) : "";
-  const safeMsg = commit ? escapeXml(truncate(commit.message, 52)) : "NO RECENT PUBLIC COMMITS";
+  const safeMsg = commit ? escapeXml(truncate(commit.message, 49)) : "NO RECENT PUBLIC COMMITS";
 
   // Tiny 8-bit right chevron arrow to signal clickability
   const arrow =

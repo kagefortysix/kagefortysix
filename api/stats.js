@@ -102,8 +102,8 @@ async function fetchStatsREST(username) {
 }
 
 function renderSvg(stats, username) {
-  const w = 460;
-  const h = 172;
+  const w = 370;
+  const h = 188;
 
   const iconStar =
     '<rect x="4" y="0" width="2" height="2" fill="#ff4d5a"/>' +
@@ -137,7 +137,7 @@ function renderSvg(stats, username) {
 
   const rowsSvg = rows
     .map(([icon, label, val], idx) => {
-      const y = 60 + idx * 29;
+      const y = 64 + idx * 32;
       return `  <g transform="translate(18, ${y - 9})">${icon}</g>
   <text x="36" y="${y}" class="px lbl">${label}</text>
   <text x="${w - 18}" y="${y}" text-anchor="end" class="px val">${escapeXml(val)}</text>`;
