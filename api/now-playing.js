@@ -111,7 +111,7 @@ async function fetchCoverArt(meta) {
 
 function renderPixelNoteFallback() {
   return `
-    <g transform="translate(16, 44)">
+    <g transform="translate(18, 44)">
       <rect x="0" y="0" width="56" height="56" fill="#1e1317" />
       <rect x="26" y="10" width="16" height="4" fill="#ff4d5a" />
       <rect x="26" y="14" width="16" height="4" fill="#b82330" />
@@ -126,9 +126,11 @@ function renderPixelNoteFallback() {
 }
 
 function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statusText }) {
-  const safeTitle = escapeXml(truncate(title || "NO TRACKS YET", 26));
-  const safeArtist = escapeXml(truncate(artist || DEFAULT_USER, 30));
-  const safeAlbum = escapeXml(truncate(album || "LISTENBRAINZ", 36));
+  const w = 680;
+  const h = 116;
+  const safeTitle = escapeXml(truncate(title || "NO TRACKS YET", 38));
+  const safeArtist = escapeXml(truncate(artist || DEFAULT_USER, 44));
+  const safeAlbum = escapeXml(truncate(album || "LISTENBRAINZ", 52));
   const headerLabel = statusText
     ? escapeXml(statusText)
     : isPlaying
@@ -141,28 +143,28 @@ function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statu
   const borderAccent = isPlaying ? "#ff4d5a" : "#7a2332";
 
   const artBlock = artDataUri
-    ? `<image x="16" y="44" width="56" height="56" href="${artDataUri}" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated;" />`
+    ? `<image x="18" y="44" width="56" height="56" href="${artDataUri}" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated;" />`
     : renderPixelNoteFallback();
 
   const eqBars = isPlaying
     ? `
-      <g transform="translate(402, 54)">
-        <rect class="eq b1" x="0"  y="0" width="6" height="38" fill="#ff4d5a" />
-        <rect class="eq b2" x="9"  y="0" width="6" height="38" fill="#ff4d5a" />
-        <rect class="eq b3" x="18" y="0" width="6" height="38" fill="#ff4d5a" />
-        <rect class="eq b4" x="27" y="0" width="6" height="38" fill="#ff4d5a" />
-        <rect class="eq b5" x="36" y="0" width="6" height="38" fill="#ff4d5a" />
+      <g transform="translate(610, 52)">
+        <rect class="eq b1" x="0"  y="0" width="7" height="40" fill="#ff4d5a" />
+        <rect class="eq b2" x="11" y="0" width="7" height="40" fill="#ff4d5a" />
+        <rect class="eq b3" x="22" y="0" width="7" height="40" fill="#ff4d5a" />
+        <rect class="eq b4" x="33" y="0" width="7" height="40" fill="#ff4d5a" />
+        <rect class="eq b5" x="44" y="0" width="7" height="40" fill="#ff4d5a" />
       </g>`
     : `
-      <g transform="translate(402, 54)" opacity="0.45">
-        <rect x="0"  y="30" width="6" height="8" fill="#7a2332" />
-        <rect x="9"  y="22" width="6" height="16" fill="#7a2332" />
-        <rect x="18" y="26" width="6" height="12" fill="#7a2332" />
-        <rect x="27" y="18" width="6" height="20" fill="#7a2332" />
-        <rect x="36" y="28" width="6" height="10" fill="#7a2332" />
+      <g transform="translate(610, 52)" opacity="0.45">
+        <rect x="0"  y="30" width="7" height="10" fill="#7a2332" />
+        <rect x="11" y="22" width="7" height="18" fill="#7a2332" />
+        <rect x="22" y="26" width="7" height="14" fill="#7a2332" />
+        <rect x="33" y="18" width="7" height="22" fill="#7a2332" />
+        <rect x="44" y="28" width="7" height="12" fill="#7a2332" />
       </g>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="116" viewBox="0 0 460 116" fill="none" role="img" aria-label="${headerLabel}: ${safeTitle} - ${safeArtist}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-label="${headerLabel}: ${safeTitle} - ${safeArtist}">
   <style>
     @font-face {
       font-family: 'Press Start 2P';
@@ -174,11 +176,11 @@ function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statu
       font-family: 'Press Start 2P', 'MS Gothic', 'Hiragino Kaku Gothic ProN', monospace;
       shape-rendering: crispEdges;
     }
-    .hdr { font-size: 8px; fill: ${isPlaying ? "#ff4d5a" : "#c7aeb3"}; }
-    .tag { font-size: 7px; fill: #9e8c90; }
-    .title { font-size: 10px; fill: #f1e8e9; }
-    .artist { font-size: 8.5px; fill: #ff4d5a; }
-    .album { font-size: 7px; fill: #9e8c90; }
+    .hdr { font-size: 9px; fill: ${isPlaying ? "#ff4d5a" : "#c7aeb3"}; }
+    .tag { font-size: 8px; fill: #9e8c90; }
+    .title { font-size: 11.5px; fill: #f1e8e9; }
+    .artist { font-size: 9.5px; fill: #ff4d5a; }
+    .album { font-size: 8px; fill: #9e8c90; }
     .dot { fill: #ff4d5a; }
     .dot-idle { fill: #6e5a5f; }
     .blink { animation: blink 1s steps(2, start) infinite; }
@@ -212,45 +214,41 @@ function renderSvg({ title, artist, album, isPlaying, timeAgo, artDataUri, statu
   </defs>
 
   <!-- Stepped 8-bit pixel card background & double RPG frame -->
-  <rect x="4" y="2" width="452" height="112" fill="#141013" />
-  <rect x="2" y="4" width="456" height="108" fill="#141013" />
+  <rect x="4" y="2" width="${w - 8}" height="${h - 4}" fill="#141013" />
+  <rect x="2" y="4" width="${w - 4}" height="${h - 8}" fill="#141013" />
 
-  <!-- Outer stepped border -->
-  <rect x="4" y="0" width="452" height="2" fill="${borderAccent}" />
-  <rect x="4" y="114" width="452" height="2" fill="${borderAccent}" />
-  <rect x="0" y="4" width="2" height="108" fill="${borderAccent}" />
-  <rect x="458" y="4" width="2" height="108" fill="${borderAccent}" />
-  <!-- Notched pixel corners -->
+  <rect x="4" y="0" width="${w - 8}" height="2" fill="${borderAccent}" />
+  <rect x="4" y="${h - 2}" width="${w - 8}" height="2" fill="${borderAccent}" />
+  <rect x="0" y="4" width="2" height="${h - 8}" fill="${borderAccent}" />
+  <rect x="${w - 2}" y="4" width="2" height="${h - 8}" fill="${borderAccent}" />
   <rect x="2" y="2" width="2" height="2" fill="${borderAccent}" />
-  <rect x="456" y="2" width="2" height="2" fill="${borderAccent}" />
-  <rect x="2" y="112" width="2" height="2" fill="${borderAccent}" />
-  <rect x="456" y="112" width="2" height="2" fill="${borderAccent}" />
+  <rect x="${w - 4}" y="2" width="2" height="2" fill="${borderAccent}" />
+  <rect x="2" y="${h - 4}" width="2" height="2" fill="${borderAccent}" />
+  <rect x="${w - 4}" y="${h - 4}" width="2" height="2" fill="${borderAccent}" />
 
-  <!-- Inner subtle dark-crimson frame -->
-  <rect x="6" y="4" width="448" height="2" fill="#2e141a" />
-  <rect x="6" y="110" width="448" height="2" fill="#2e141a" />
-  <rect x="4" y="6" width="2" height="104" fill="#2e141a" />
-  <rect x="454" y="6" width="2" height="104" fill="#2e141a" />
+  <rect x="6" y="4" width="${w - 12}" height="2" fill="#2e141a" />
+  <rect x="6" y="${h - 6}" width="${w - 12}" height="2" fill="#2e141a" />
+  <rect x="4" y="6" width="2" height="${h - 12}" fill="#2e141a" />
+  <rect x="${w - 6}" y="6" width="2" height="${h - 12}" fill="#2e141a" />
 
-  <!-- Subtle CRT scanlines -->
-  <rect x="6" y="6" width="448" height="104" fill="url(#scanlines)" />
+  <rect x="6" y="6" width="${w - 12}" height="${h - 12}" fill="url(#scanlines)" />
 
   <!-- Top HUD bar -->
-  <rect x="16" y="15" width="7" height="7" class="${dotClass}" />
-  <text x="29" y="22" class="px hdr">${headerLabel}</text>
-  <text x="444" y="22" text-anchor="end" class="px tag">LISTENBRAINZ</text>
+  <rect x="18" y="15" width="7" height="7" class="${dotClass}" />
+  <text x="31" y="22" class="px hdr">${headerLabel}</text>
+  <text x="${w - 18}" y="22" text-anchor="end" class="px tag">LISTENBRAINZ</text>
 
   <!-- Pixel divider -->
-  <rect x="16" y="32" width="428" height="2" fill="#2e141a" />
+  <rect x="18" y="32" width="${w - 36}" height="2" fill="#2e141a" />
 
   <!-- Album art with pixel border -->
-  <rect x="14" y="42" width="60" height="60" fill="${borderAccent}" />
+  <rect x="16" y="42" width="60" height="60" fill="${borderAccent}" />
   ${artBlock}
 
   <!-- Track info -->
-  <text x="86" y="62" class="px title">${safeTitle}</text>
-  <text x="86" y="81" class="px artist">${safeArtist}</text>
-  <text x="86" y="97" class="px album">${safeAlbum}</text>
+  <text x="92" y="62" class="px title">${safeTitle}</text>
+  <text x="92" y="82" class="px artist">${safeArtist}</text>
+  <text x="92" y="99" class="px album">${safeAlbum}</text>
 
   <!-- 8-bit stepped equalizer -->
   ${eqBars}

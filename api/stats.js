@@ -102,8 +102,8 @@ async function fetchStatsREST(username) {
 }
 
 function renderSvg(stats, username) {
-  const w = 370;
-  const h = 188;
+  const w = 680;
+  const h = 108;
 
   const iconStar =
     '<rect x="4" y="0" width="2" height="2" fill="#ff4d5a"/>' +
@@ -128,19 +128,24 @@ function renderSvg(stats, username) {
     '<rect x="3" y="3" width="4" height="4" fill="#141013"/>' +
     '<rect x="3" y="9" width="2" height="1" fill="#ff4d5a"/>';
 
-  const rows = [
-    [iconStar, "TOTAL STARS", stats.stars],
+  const cols = [
+    [iconStar, "STARS", stats.stars],
     [iconCommit, "COMMITS (1Y)", stats.commits],
-    [iconPr, "TOTAL PRS", stats.prs],
+    [iconPr, "PULL REQS", stats.prs],
     [iconRepo, "PUBLIC REPOS", stats.repos],
   ];
 
-  const rowsSvg = rows
+  const colW = (w - 36) / 4;
+  const colsSvg = cols
     .map(([icon, label, val], idx) => {
-      const y = 64 + idx * 32;
-      return `  <g transform="translate(18, ${y - 9})">${icon}</g>
-  <text x="36" y="${y}" class="px lbl">${label}</text>
-  <text x="${w - 18}" y="${y}" text-anchor="end" class="px val">${escapeXml(val)}</text>`;
+      const cx = 18 + colW * idx + colW / 2;
+      const div =
+        idx > 0
+          ? `  <rect x="${Math.round(18 + colW * idx)}" y="44" width="2" height="48" fill="#2e141a" />\n`
+          : "";
+      return `${div}  <g transform="translate(${Math.round(cx - 5)}, 46)">${icon}</g>
+  <text x="${Math.round(cx)}" y="77" text-anchor="middle" class="px val">${escapeXml(val)}</text>
+  <text x="${Math.round(cx)}" y="93" text-anchor="middle" class="px lbl">${label}</text>`;
     })
     .join("\n");
 
@@ -148,10 +153,10 @@ function renderSvg(stats, username) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-label="GitHub Stats for ${escapeXml(username)}">
   <style>${fontCss()}
-    .hdr { font-size: 8.5px; fill: #ff4d5a; }
-    .tag { font-size: 7px; fill: #9e8c90; }
-    .lbl { font-size: 8px; fill: #c7aeb3; }
-    .val { font-size: 9px; fill: #f1e8e9; }
+    .hdr { font-size: 9px; fill: #ff4d5a; }
+    .tag { font-size: 8px; fill: #9e8c90; }
+    .lbl { font-size: 7.5px; fill: #9e8c90; }
+    .val { font-size: 14px; fill: #f1e8e9; }
   </style>${scanlinesDef()}
 ${rpgFrame(w, h, "#7a2332")}
 
@@ -160,7 +165,7 @@ ${rpgFrame(w, h, "#7a2332")}
   <text x="${w - 18}" y="22" text-anchor="end" class="px tag">${tag}</text>
   <rect x="18" y="32" width="${w - 36}" height="2" fill="#2e141a" />
 
-${rowsSvg}
+${colsSvg}
 </svg>`;
 }
 

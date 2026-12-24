@@ -143,15 +143,29 @@ async function getRecentCommits(username, token, limit) {
   return data.slice(0, limit);
 }
 
+function wrapTwoLines(str, maxPerLine) {
+  const s = String(str || "").replace(/\s+/g, " ").trim();
+  if (s.length <= maxPerLine) return [s, ""];
+  let cut = s.lastIndexOf(" ", maxPerLine);
+  if (cut < Math.floor(maxPerLine * 0.5)) cut = maxPerLine;
+  const line1 = s.slice(0, cut).trim();
+  const rest = s.slice(cut).trim();
+  const line2 = truncate(rest, maxPerLine);
+  return [line1, line2];
+}
+
 function renderRowSvg(commit, username) {
-  const w = 440;
-  const h = 44;
+  const w = 334;
+  const h = 76;
 
-  const safeRepo = commit ? escapeXml(truncate(commit.repo, 33)) : "NO COMMIT";
+  const safeRepo = commit ? escapeXml(truncate(commit.repo, 24)) : "NO COMMIT";
   const safeTime = commit ? escapeXml(formatRelativeTime(commit.date)) : "";
-  const safeMsg = commit ? escapeXml(truncate(commit.message, 49)) : "NO RECENT PUBLIC COMMITS";
+  const [raw1, raw2] = commit
+    ? wrapTwoLines(commit.message, 34)
+    : ["NO RECENT PUBLIC COMMITS", ""];
+  const line1 = escapeXml(raw1);
+  const line2 = escapeXml(raw2);
 
-  // Tiny 8-bit right chevron arrow to signal clickability
   const arrow =
     '<rect x="0" y="0" width="2" height="2" fill="#ff4d5a"/>' +
     '<rect x="2" y="2" width="2" height="2" fill="#ff4d5a"/>' +
@@ -159,19 +173,22 @@ function renderRowSvg(commit, username) {
     '<rect x="2" y="6" width="2" height="2" fill="#ff4d5a"/>' +
     '<rect x="0" y="8" width="2" height="2" fill="#ff4d5a"/>';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-label="${safeRepo}: ${safeMsg}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-label="${safeRepo}: ${escapeXml(commit ? commit.message : "none")}">
   <style>${fontCss()}
-    .repo { font-size: 6.5px; fill: #ff4d5a; }
-    .ago { font-size: 6px; fill: #9e8c90; }
-    .msg { font-size: 7px; fill: #f1e8e9; }
+    .repo { font-size: 7.5px; fill: #ff4d5a; }
+    .ago { font-size: 6.5px; fill: #9e8c90; }
+    .msg { font-size: 7.5px; fill: #f1e8e9; }
   </style>${scanlinesDef()}
 ${rpgFrame(w, h, "#7a2332")}
 
-  <rect x="16" y="12" width="4" height="4" fill="#ff4d5a" />
-  <text x="26" y="17" class="px repo">${safeRepo}</text>
-  <text x="${w - 30}" y="17" text-anchor="end" class="px ago">${safeTime}</text>
-  <text x="26" y="32" class="px msg">${safeMsg}</text>
-  <g transform="translate(${w - 20}, 17)">${arrow}</g>
+  <rect x="14" y="13" width="5" height="5" fill="#ff4d5a" />
+  <text x="24" y="19" class="px repo">${safeRepo}</text>
+  <text x="${w - 14}" y="19" text-anchor="end" class="px ago">${safeTime}</text>
+  <rect x="14" y="27" width="${w - 28}" height="2" fill="#2e141a" />
+
+  <text x="14" y="45" class="px msg">${line1}</text>
+  ${line2 ? `<text x="14" y="61" class="px msg">${line2}</text>` : ""}
+  <g transform="translate(${w - 20}, 53)">${arrow}</g>
 </svg>`;
 }
 

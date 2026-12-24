@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="44" viewBox="0 0 560 44" fill="none" role="img" aria-label="Even a small step is the beginning of a great journey. Thanks for stopping by!">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="44" viewBox="0 0 680 44" fill="none" role="img" aria-label="Even a small step is the beginning of a great journey. Thanks for stopping by!">
   <style>
     @font-face {
       font-family: 'Press Start 2P';
@@ -10,9 +10,9 @@
       font-family: 'Press Start 2P', monospace;
       shape-rendering: crispEdges;
     }
-    .q { font-size: 7px; fill: #9e8c90; }
-    .s { font-size: 7.5px; fill: #ff4d5a; }
+    .q { font-size: 8px; fill: #9e8c90; }
+    .s { font-size: 8.5px; fill: #ff4d5a; }
   </style>
-  <text x="280" y="16" text-anchor="middle" class="px q">"EVEN A SMALL STEP IS THE BEGINNING OF A GREAT JOURNEY."</text>
-  <text x="280" y="34" text-anchor="middle" class="px s">THANKS FOR STOPPING BY!</text>
+  <text x="340" y="16" text-anchor="middle" class="px q">"EVEN A SMALL STEP IS THE BEGINNING OF A GREAT JOURNEY."</text>
+  <text x="340" y="35" text-anchor="middle" class="px s">THANKS FOR STOPPING BY!</text>
 </svg>
