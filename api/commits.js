@@ -264,7 +264,8 @@ module.exports = async function handler(req, res) {
     const idx = Math.min(3, Math.max(0, parseInt(String(req.query.row), 10) || 0));
     try {
       const commits = await getRecentCommits(user, token, idx + 1);
-      res.setHeader("Cache-Control", "public, max-age=180, s-maxage=180, stale-while-revalidate=86400");
+      res.setHeader("Cache-Control", "no-cache, max-age=0, must-revalidate");
+    res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400");
       return res.status(200).send(renderRowSvg(commits[idx] || null, user));
     } catch {
       res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -278,7 +279,8 @@ module.exports = async function handler(req, res) {
 
   try {
     const commits = await getRecentCommits(user, token, limit);
-    res.setHeader("Cache-Control", "public, max-age=180, s-maxage=180, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "no-cache, max-age=0, must-revalidate");
+    res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400");
     return res.status(200).send(renderCardSvg(commits, user));
   } catch {
     res.setHeader("Cache-Control", "no-store, max-age=0");

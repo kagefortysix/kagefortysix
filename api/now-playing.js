@@ -261,8 +261,11 @@ module.exports = async function handler(req, res) {
     .slice(0, 60) || DEFAULT_USER;
 
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
-  // Serve cached edge response immediately even after idle hours, while refreshing in background
-  res.setHeader("Cache-Control", "public, max-age=30, s-maxage=45, stale-while-revalidate=86400");
+  // Tell GitHub Camo & browsers not to cache stale songs, while Vercel Edge still caches 15s + SWR 24h for ~50ms speed!
+  res.setHeader("Cache-Control", "no-cache, max-age=0, must-revalidate");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("Expires", "0");
+  res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=15, stale-while-revalidate=86400");
 
   try {
     const encoded = encodeURIComponent(user);

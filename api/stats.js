@@ -182,7 +182,8 @@ module.exports = async function handler(req, res) {
     const stats = token
       ? await fetchStatsGraphQL(user, token)
       : await fetchStatsREST(user);
-    res.setHeader("Cache-Control", "public, max-age=180, s-maxage=180, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "no-cache, max-age=0, must-revalidate");
+    res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=120, stale-while-revalidate=86400");
     return res.status(200).send(renderSvg(stats, user));
   } catch {
     res.setHeader("Cache-Control", "no-store, max-age=0");
